@@ -4,6 +4,7 @@
 --
 -----------------------------------------------------------------------------------------
 --local gpgs = require("plugin.gpgs")
+--yes.
 local inMobi = require( "plugin.inMobi" )
 local placementID = "1546730307878"
 
