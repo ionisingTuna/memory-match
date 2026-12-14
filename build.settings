@@ -20,8 +20,8 @@ settings =
 	{
 		usesPermissions =
 		{
-			"android.permission.INTERNET",
-			"com.android.vending.CHECK_LICENSE"
+			-- The game needs no permissions. The ad network that required
+			-- INTERNET and CHECK_LICENSE was removed.
 		},
 	},
 
@@ -39,23 +39,17 @@ settings =
 	},
 
 	--
-	-- Plugins section
-	--
-	plugins =
-	{
-		["plugin.inMobi"] = 
-		{
-			publisherId = "com.coronalabs"
-		},
-	},
-
-	--
 	-- Project section
 	--
 	excludeFiles =
 	{
 		-- Exclude unnecessary files for each platform
-		all = { "Icon.png", "Icon-*dpi.png", "Images.xcassets", },
+		all = {
+			"Icon.png", "Icon-*dpi.png", "Images.xcassets",
+			-- Store listing artwork and screenshots, not game resources
+			"high_res_icon_memoryMatch.png", "feature_grapic_memoryMatch.png",
+			"screen01_memory_match.PNG", "screen02_memory_match.PNG",
+		},
 		android = { "LaunchScreen.storyboardc", },
 	},
 }
