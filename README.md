@@ -30,3 +30,27 @@ Nine objects are hidden under a grid of boxes. Watch where they are before the b
 - `Images.xcassets/` — iOS app icons
 - `high_res_icon_memoryMatch.png`, `feature_grapic_memoryMatch.png` — Google Play listing artwork
 - `screen01_memory_match.PNG`, `screen02_memory_match.PNG` — store screenshots
+
+## Code architecture
+
+```mermaid
+flowchart TD
+    Start["Solar2D runs main.lua"] --> Board["Create hidden objects and cover the board row by row"]
+    Images["Box and shape images"] --> Board
+    Board --> Tap["Tap a covered cell"]
+    Tap --> Reveal["Reveal a shape or count a miss"]
+    Reveal --> HUD["Update remaining chances and streak"]
+    Reveal --> Result["All shapes found or three misses ends the round"]
+    Restart["Double-tap restart"] --> Board
+```
+
+## Local setup
+
+```mermaid
+flowchart TD
+    Repo["Clone this repository"] --> Sim["Open main.lua in the Solar2D Simulator"]
+    Sim --> Run["Play in the simulator"]
+    Sim --> Build["Optional: use File > Build"]
+    Settings["config.lua and build.settings"] --> Build
+    Build --> Mobile["Android or iOS build"]
+```
